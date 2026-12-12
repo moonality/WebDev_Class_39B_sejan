@@ -7,13 +7,26 @@ id SERIAL PRIMARY KEY,
 name VARCHAR(100) NOT NULL,
 email VARCHAR(255) UNIQUE NOT NULL,
 password_hash TEXT NOT NULL,
+role VARCHAR(20) NOT NULL DEFAULT 'user'
+CHECK (role IN ('user', 'admin')),
 dietary_flags TEXT[] NOT NULL DEFAULT '{}',
 created_at TIMESTAMP NOT NULL DEFAULT NOW()
 )
 `);
+  await pool.query(`
+ALTER TABLE users
+ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'user'
+`);
+  await pool.query(`
+ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check
+`);
+  await pool.query(`
+ALTER TABLE users
+ADD CONSTRAINT users_role_check CHECK (role IN ('user', 'admin'))
+`);
 }
 
-const PUBLIC_COLUMNS = "id, name, email, dietary_flags, created_at";
+const PUBLIC_COLUMNS = "id, name, email, role, dietary_flags, created_at";
 
 export async function findByEmail(email) {
   const result = await pool.query("SELECT * FROM users WHERE email = $1", [email]);

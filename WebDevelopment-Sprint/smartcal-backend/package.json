@@ -9,7 +9,8 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "users:show": "node src/scripts/showUsers.js",
-    "db:reset": "node src/scripts/resetDb.js"
+    "db:reset": "node src/scripts/resetDb.js",
+    "admin:promote": "node src/scripts/promoteAdmin.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

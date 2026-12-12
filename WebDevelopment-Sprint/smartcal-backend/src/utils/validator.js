@@ -107,3 +107,27 @@ export function validateRating(body) {
   }
   return null;
 }
+
+export function validateRole(role) {
+  if (!["user", "admin"].includes(role)) {
+    return "role must be either user or admin";
+  }
+  return null;
+}
+
+export function validateCatalogUpdate(body) {
+  const fields = ["shelf_pantry", "shelf_fridge", "shelf_freezer"];
+  if (fields.every((field) => body?.[field] === undefined)) {
+    return "Nothing to update";
+  }
+  for (const field of fields) {
+    const value = body?.[field];
+    if (
+      value !== undefined &&
+      (!Number.isInteger(value) || value < 0 || value > 3650)
+    ) {
+      return `${field} must be a whole number from 0 to 3650`;
+    }
+  }
+  return null;
+}

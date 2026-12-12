@@ -17,6 +17,16 @@ function fetchAll() {
   ]);
 }
 
+function formatCreatedAt(value) {
+  return new Date(value).toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
 export default function Dashboard() {
   const { user, setUser } = useAuth();
   const [items, setItems] = useState([]);
@@ -67,6 +77,12 @@ export default function Dashboard() {
           <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
             Hi {user.name.split(" ")[0]}, here is your kitchen
           </h1>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
+            <span className="rounded-full bg-brand-100 px-3 py-1 font-semibold capitalize text-brand-700">
+              {user.role}
+            </span>
+            <span>Account created {formatCreatedAt(user.created_at)}</span>
+          </div>
           {expiringSoon.length > 0 ? (
             <p className="mt-1 font-medium text-red-700">
               {expiringSoon.length} {expiringSoon.length === 1 ? "item expires" : "items expire"} within 3 days:{" "}

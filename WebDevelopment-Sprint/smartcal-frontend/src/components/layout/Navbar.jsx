@@ -40,6 +40,11 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           {user ? (
             <>
+              {user.role === "admin" && (
+                <Button as={Link} to="/admin" variant="ghost">
+                  Admin
+                </Button>
+              )}
               <Button as={Link} to="/dashboard" variant="ghost">
                 My pantry
               </Button>
@@ -85,6 +90,16 @@ hover:bg-slate-100"
             <div className="mt-2 flex flex-col gap-2">
               {user ? (
                 <>
+                  {user.role === "admin" && (
+                    <Button
+                      as={Link}
+                      to="/admin"
+                      variant="outline"
+                      onClick={() => setOpen(false)}
+                    >
+                      Admin
+                    </Button>
+                  )}
                   <Button
                     as={Link}
                     to="/dashboard"

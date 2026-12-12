@@ -19,3 +19,10 @@ export async function requireAuth(req, res, next) {
   req.user = user;
   next();
 }
+
+export function requireAdmin(req, res, next) {
+  if (req.user?.role !== "admin") {
+    throw new AppError("Admin access required", 403);
+  }
+  next();
+}

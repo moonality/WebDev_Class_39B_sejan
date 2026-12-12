@@ -5,6 +5,7 @@ import catalogRoutes from "./src/routes/catalogRoutes.js";
 import inventoryRoutes from "./src/routes/inventoryRoutes.js";
 import recipeRoutes from "./src/routes/recipeRoutes.js";
 import analyticsRoutes from "./src/routes/analyticsRoutes.js";
+import adminRoutes from "./src/routes/adminRoutes.js";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
@@ -36,6 +37,7 @@ app.use("/api/catalog", catalogRoutes);
 app.use("/api/inventory", inventoryRoutes);
 app.use("/api/recipes", recipeRoutes);
 app.use("/api/analytics", analyticsRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
