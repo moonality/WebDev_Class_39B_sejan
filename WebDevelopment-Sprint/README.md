@@ -84,10 +84,11 @@ Implemented pages and components include:
 
 - **Landing Page:** Introduces SmartCal with a hero section, features and how it works.
 - **Login Page:** Logs the user in through the backend and shows server errors.
-- **Registration Page:** Creates an account, with validation for name, email and matching passwords.
+- **Registration Page:** Creates an account, with validation for name, email and matching passwords, and requires the user to accept the Terms and Conditions.
+- **Terms and Conditions:** Explains how SmartCal may be used, that expiry dates and savings figures are estimates, food safety and dietary notes, and how account data is handled.
 - **Dashboard:** A protected page with the pantry list, freshness badges, an add ingredient form, recipe suggestions with a Cook button, impact statistics and dietary preferences.
 - **Not Found Page:** Handles unknown routes.
-- **Navigation and Footer:** Provides consistent navigation and branding, and switches between login and logout links.
+- **Navigation and Footer:** Provides consistent navigation and branding, switches between login and logout links, and links to the Terms and Conditions.
 - **Reusable UI Components:** Includes buttons, cards, form fields, a password field and alerts.
 
 #### Frontend Structure
