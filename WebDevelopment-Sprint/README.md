@@ -83,8 +83,10 @@ The React frontend follows a component-based structure to improve maintainabilit
 Implemented pages and components include:
 
 - **Landing Page:** Introduces SmartCal with a hero section, features and how it works.
+- **How It Works:** Explains the four steps (Add, Track, Cook, Save), what the current build supports, and that SmartCal is a student project with estimated figures.
 - **Login Page:** Logs the user in through the backend and shows server errors.
 - **Registration Page:** Creates an account, with validation for name, email and matching passwords, and requires the user to accept the Terms and Conditions.
+- **Forgot Password:** Provides a frontend demonstration of the password recovery screen. It validates the email address, but no password reset email is sent.
 - **Terms and Conditions:** Explains how SmartCal may be used, that expiry dates and savings figures are estimates, food safety and dietary notes, and how account data is handled.
 - **Dashboard:** A protected page with the pantry list, freshness badges, an add ingredient form, recipe suggestions with a Cook button, impact statistics and dietary preferences.
 - **Not Found Page:** Handles unknown routes.
