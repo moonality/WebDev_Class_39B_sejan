@@ -177,7 +177,7 @@ export default function AdminDashboard() {
           <Input
             id="userSearch"
             label="Search name or email"
-            placeholder="e.g. sejan"
+            placeholder="e.g. user"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />

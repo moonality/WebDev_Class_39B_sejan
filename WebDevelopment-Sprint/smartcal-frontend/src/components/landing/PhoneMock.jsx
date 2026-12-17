@@ -1,3 +1,4 @@
+// A picture of the SmartCal welcome screen, drawn with HTML and Tailwind so it stays sharp at any size.
 const modules = [
   { icon: "📷", label: "AI Visual Scanner" },
   { icon: "🍲", label: "Dynamic Recipe Generator" },

@@ -29,6 +29,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const visibleLinks = user ? links.filter((link) => link.to) : links;
 
   async function handleLogout() {
     setOpen(false);
@@ -47,7 +48,7 @@ export default function Navbar() {
           SmartCal
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
-          {links.map((link) => (
+          {visibleLinks.map((link) => (
             <NavItem
               key={link.label}
               link={link}
@@ -94,7 +95,7 @@ hover:bg-slate-100 md:hidden"
       {open && (
         <div className="border-t border-slate-200 bg-white md:hidden">
           <Container className="flex flex-col gap-1 py-3">
-            {links.map((link) => (
+            {visibleLinks.map((link) => (
               <NavItem
                 key={link.label}
                 link={link}
