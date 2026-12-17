@@ -6,6 +6,7 @@ import Button from "../components/ui/Button";
 import Alert from "../components/ui/Alert";
 import { validateForgotPassword } from "../utils/Validators";
 
+// The form is kept in the same page file, while validation stays in utils.
 function ForgotPasswordForm({ email, error, onEmailChange, onSubmit }) {
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">

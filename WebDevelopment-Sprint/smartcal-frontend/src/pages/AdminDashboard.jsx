@@ -97,7 +97,7 @@ export default function AdminDashboard() {
       <Container className="flex flex-col gap-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-brand-700">
+            <p className="text-sm font-semibold text-brand-700">
               SmartCal administration
             </p>
             <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
@@ -200,7 +200,7 @@ export default function AdminDashboard() {
                 className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-wide text-brand-700">
+                  <p className="text-sm font-semibold text-brand-700">
                     {item.active_items} active {item.active_items === 1 ? "item" : "items"}
                     {item.dietary_flags.length > 0 && ` · ${item.dietary_flags.join(", ")}`}
                   </p>

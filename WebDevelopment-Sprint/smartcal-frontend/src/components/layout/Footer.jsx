@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Container from "./container";
 const year = new Date().getFullYear();
 export default function Footer() {
@@ -8,7 +9,12 @@ export default function Footer() {
 text-slate-600 sm:flex-row sm:justify-between sm:text-left"
       >
         <p>SmartCal. Cook smarter. Waste less.</p>
-        <p>&copy; {year} All rights reserved</p>
+        <p>
+          <Link to="/terms" className="font-medium text-brand-700 hover:underline">
+            Terms and Conditions
+          </Link>
+          {" "}&middot; &copy; {year} All rights reserved
+        </p>
       </Container>
     </footer>
   );

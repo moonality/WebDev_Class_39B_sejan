@@ -8,7 +8,7 @@ export default function HowItWorks() {
     <>
       <section className="bg-brand-700 py-16 text-white sm:py-20">
         <Container className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-wide text-brand-100">
+          <p className="text-sm font-semibold text-brand-100">
             How SmartCal works
           </p>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">
@@ -29,7 +29,7 @@ export default function HowItWorks() {
 
       <section className="bg-slate-50 py-16 sm:py-20">
         <Container>
-          <p className="text-center text-sm font-semibold uppercase tracking-wide text-brand-700">
+          <p className="text-center text-sm font-semibold text-brand-700">
             The household journey
           </p>
           <h2 className="mt-2 text-center text-3xl font-bold text-slate-900 sm:text-4xl">
@@ -49,7 +49,7 @@ export default function HowItWorks() {
       <section className="py-16 sm:py-20">
         <Container className="max-w-3xl">
           <div className="rounded-2xl border border-brand-100 bg-brand-50 p-6 sm:p-8">
-            <p className="text-sm font-semibold uppercase tracking-wide text-brand-700">
+            <p className="text-sm font-semibold text-brand-700">
               A transparent student project
             </p>
             <h2 className="mt-2 text-2xl font-bold text-slate-900">

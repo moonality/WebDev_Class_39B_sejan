@@ -17,16 +17,6 @@ function fetchAll() {
   ]);
 }
 
-function formatCreatedAt(value) {
-  return new Date(value).toLocaleString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  });
-}
-
 export default function Dashboard() {
   const { user, setUser } = useAuth();
   const [items, setItems] = useState([]);
@@ -71,18 +61,12 @@ export default function Dashboard() {
   const expiringSoon = items.filter((item) => item.days_left <= 3);
 
   return (
-    <div className="bg-slate-50 py-8 sm:py-12">
+    <div className="bg-brand-50/40 py-8 sm:py-12">
       <Container className="flex flex-col gap-6">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
             Hi {user.name.split(" ")[0]}, here is your kitchen
           </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
-            <span className="rounded-full bg-brand-100 px-3 py-1 font-semibold capitalize text-brand-700">
-              {user.role}
-            </span>
-            <span>Account created {formatCreatedAt(user.created_at)}</span>
-          </div>
           {expiringSoon.length > 0 ? (
             <p className="mt-1 font-medium text-red-700">
               {expiringSoon.length} {expiringSoon.length === 1 ? "item expires" : "items expire"} within 3 days:{" "}
@@ -97,6 +81,8 @@ export default function Dashboard() {
         <Alert type="success">{notice}</Alert>
 
         <ImpactSection analytics={analytics} />
+        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="flex flex-col gap-6 lg:col-span-2">
         <RecipesSection
           recipes={recipes}
           onCook={(recipe) => act(() => api.post(`/recipes/${recipe.id}/cook`), `Cooked ${recipe.title}. Pantry updated.`)}
@@ -106,6 +92,8 @@ export default function Dashboard() {
           onUse={(id) => act(() => api.post(`/inventory/${id}/consume`), "Item marked as used.")}
           onDiscard={(id) => act(() => api.post(`/inventory/${id}/discard`), "Item marked as thrown away.")}
         />
+        </div>
+        <div className="flex flex-col gap-6">
         <AddItemForm
           catalog={catalog}
           onAdd={(item) => act(() => api.post("/inventory", item), "Ingredient added.")}
@@ -119,6 +107,8 @@ export default function Dashboard() {
             }, "Preferences saved.")
           }
         />
+        </div>
+        </div>
       </Container>
     </div>
   );

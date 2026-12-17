@@ -42,7 +42,7 @@ export default function TermsAndConditions() {
     <div className="bg-slate-50">
       <header className="bg-linear-to-b from-brand-50 to-slate-50 py-12 sm:py-16">
         <Container className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-wide text-brand-700">
+          <p className="text-sm font-semibold text-brand-700">
             SmartCal &middot; Project information
           </p>
           <h1 className="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">

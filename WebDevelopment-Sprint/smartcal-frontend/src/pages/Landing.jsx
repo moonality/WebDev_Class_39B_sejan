@@ -22,9 +22,7 @@ export default function Landing() {
               key={stat.number}
               className="flex items-center justify-center gap-3 py-5"
             >
-              <strong className="text-2xl font-extrabold text-brand-600">
-                {stat.number}
-              </strong>
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-brand-500" />
               <span className="font-medium text-slate-700">{stat.label}</span>
             </div>
           ))}
@@ -33,7 +31,7 @@ export default function Landing() {
       <Features />
       <section id="how" className="scroll-mt-16 bg-slate-50 py-16 sm:py-20">
         <Container>
-          <p className="text-center text-sm font-semibold uppercase tracking-wide text-brand-700">
+          <p className="text-center text-sm font-semibold text-brand-700">
             A simple path to action
           </p>
           <h2 className="mt-2 text-center text-3xl font-bold text-slate-900 sm:text-4xl">

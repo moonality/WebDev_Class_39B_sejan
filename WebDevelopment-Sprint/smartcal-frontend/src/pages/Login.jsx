@@ -70,6 +70,11 @@ export default function Login() {
           onChange={handleChange}
           error={errors.password}
         />
+        <div className="-mt-2 text-right text-sm">
+          <Link to="/forgot-password" className="font-semibold text-brand-700">
+            Forgot password?
+          </Link>
+        </div>
         <Button type="submit" className="w-full" disabled={submitting}>
           {submitting ? "Logging in..." : "Log in"}
         </Button>

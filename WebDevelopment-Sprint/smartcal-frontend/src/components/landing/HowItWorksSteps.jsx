@@ -1,41 +1,37 @@
-import Container from "../layout/container";
 import FeatureCard from "./FeatureCard";
 const steps = [
   {
     title: "Add",
-    description: "Scan your groceries or add items. Expiry dates are filled in for you.",
+    description:
+      "Add what you buy, or send in scanned items. SmartCal fills in the expiry date from the ingredient and where you store it.",
   },
   {
     title: "Track",
-    description: "See what needs using soon, colour coded from green to red.",
+    description:
+      "See your pantry colour coded: green is fine, yellow is coming up, red means use it now.",
   },
   {
     title: "Cook",
-    description: "Pick a recipe built around what is about to go off.",
+    description:
+      "Get recipes ranked to use the ingredients that expire first, matched to your dietary preferences.",
   },
   {
     title: "Save",
-    description: "Watch your savings and avoided waste add up over time.",
+    description:
+      "Cooking or using food updates your pantry and your impact: food rescued, money saved and CO2 avoided.",
   },
 ];
-export default function HowItWorks() {
+export default function HowItWorksSteps() {
   return (
-    <section id="how" className="scroll-mt-16 bg-slate-50 py-16 sm:py-20">
-      <Container>
-        <h2 className="text-center text-3xl font-bold text-slate-900 sm:text-4xl">
-          How it works
-        </h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => (
-            <FeatureCard
-              key={step.title}
-              number={index + 1}
-              title={step.title}
-              description={step.description}
-            />
-          ))}
-        </div>
-      </Container>
-    </section>
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step, index) => (
+        <FeatureCard
+          key={step.title}
+          number={index + 1}
+          title={step.title}
+          description={step.description}
+        />
+      ))}
+    </div>
   );
 }

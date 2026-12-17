@@ -13,6 +13,7 @@ export default function Register() {
     email: "",
     password: "",
     confirmPassword: "",
+    acceptTerms: false,
   });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
@@ -21,7 +22,8 @@ export default function Register() {
   const navigate = useNavigate();
 
   function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, type, checked, value } = e.target;
+    setForm({ ...form, [name]: type === "checkbox" ? checked : value });
   }
   async function handleSubmit(e) {
     e.preventDefault();
@@ -94,6 +96,32 @@ export default function Register() {
           onChange={handleChange}
           error={errors.confirmPassword}
         />
+        <div className="flex flex-col gap-1.5">
+          <label className="flex items-start gap-2 text-sm text-slate-600">
+            <input
+              type="checkbox"
+              name="acceptTerms"
+              checked={form.acceptTerms}
+              onChange={handleChange}
+              aria-invalid={errors.acceptTerms ? "true" : "false"}
+              className="mt-0.5 h-4 w-4 accent-brand-600"
+            />
+            <span>
+              I agree to the{" "}
+              <Link
+                to="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-brand-700 underline"
+              >
+                Terms and Conditions
+              </Link>
+            </span>
+          </label>
+          {errors.acceptTerms && (
+            <p className="text-sm text-red-600">{errors.acceptTerms}</p>
+          )}
+        </div>
         <Button type="submit" className="w-full" disabled={submitting}>
           {submitting ? "Creating account..." : "Create account"}
         </Button>

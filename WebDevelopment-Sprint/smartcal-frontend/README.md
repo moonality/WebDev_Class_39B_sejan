@@ -17,7 +17,11 @@ cookie works without any CORS setup. If your backend uses another port, change i
 
 ## Pages
 - `/` landing page (hero, features, how it works)
-- `/register` and `/login` call the backend and set the login cookie
+- `/register` and `/login` call the backend and set the login cookie. Registering requires ticking the Terms and Conditions checkbox
+- `/how-it-works` full guide to the four steps (Add, Track, Cook, Save)
+- `/forgot-password` frontend demo of the password reset screen (validates the email, no reset email is sent)
+- `/terms` Terms and Conditions page (linked from the register form and the footer)
+- `/admin` (admin only) platform stats, user directory with role changes, and ingredient shelf-life editing
 - `/dashboard` (login required): pantry with freshness colours, add ingredients,
   recipe suggestions with a Cook button, impact stats, dietary preferences
 
@@ -27,6 +31,6 @@ src/
   api/          fetch wrapper (api.js)
   context/      AuthContext (user, login, register, logout)
   components/   layout, ui, auth, landing, dashboard
-  pages/        Home, Login, Register, Dashboard, NotFound
+  pages/        Landing, HowItWorks, Login, Register, ForgotPassword, TermsAndConditions, Dashboard, AdminDashboard, NotFound
   utils/        Validators.js
 ```

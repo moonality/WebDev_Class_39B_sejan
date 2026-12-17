@@ -11,13 +11,11 @@ async function request(path, { method = "GET", body } = {}) {
   try {
     data = await response.json();
   } catch {
-    // Empty or non-JSON response.
+    // empty or non-JSON response
   }
 
   if (!response.ok) {
-    const error = new Error(
-      data?.message || "Something went wrong. Please try again.",
-    );
+    const error = new Error(data?.message || "Something went wrong. Please try again.");
     error.status = response.status;
     throw error;
   }

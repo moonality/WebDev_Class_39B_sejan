@@ -1,139 +1,140 @@
-import { useEffect, useMemo, useState } from "react";
-import { api } from "../../api/api";
-import Alert from "../ui/Alert";
-import Button from "../ui/Button";
+import { useEffect, useState } from "react";
 import Card from "../ui/Card";
+import Button from "../ui/Button";
 import Input from "../ui/Input";
+import { api } from "../../api/api";
 
-function CatalogRow({ item, onUpdated }) {
-  const [values, setValues] = useState({
-    shelf_pantry: item.shelf_pantry,
-    shelf_fridge: item.shelf_fridge,
-    shelf_freezer: item.shelf_freezer,
+function CatalogRow({ item }) {
+  const [days, setDays] = useState({
+    shelf_pantry: String(item.shelf_pantry),
+    shelf_fridge: String(item.shelf_fridge),
+    shelf_freezer: String(item.shelf_freezer),
   });
+  const [status, setStatus] = useState("");
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
 
-  function handleChange(field, value) {
-    setValues((current) => ({ ...current, [field]: Number(value) }));
+  function handleChange(e) {
+    setDays({ ...days, [e.target.name]: e.target.value });
+    setStatus("");
   }
 
   async function handleSave() {
     setSaving(true);
-    setError("");
+    setStatus("");
     try {
-      const result = await api.patch(`/admin/catalog/${item.id}`, values);
-      onUpdated(result.catalog);
-    } catch (e) {
-      setError(e.message);
+      await api.patch(`/admin/catalog/${item.id}`, {
+        shelf_pantry: Number(days.shelf_pantry),
+        shelf_fridge: Number(days.shelf_fridge),
+        shelf_freezer: Number(days.shelf_freezer),
+      });
+      setStatus("Saved");
+    } catch (error) {
+      setStatus(error.message);
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <Card className="grid gap-4 lg:grid-cols-[1fr_repeat(3,_160px)_auto] lg:items-end">
+    <li className="flex flex-col gap-3 py-4 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <p className="font-semibold text-slate-900">{item.name}</p>
-        <p className="text-sm text-slate-500">
-          {item.category} · {item.default_unit}
+        <p className="text-sm text-slate-600">
+          {item.category} &middot; measured in {item.default_unit}
         </p>
       </div>
-      {[
-        ["shelf_pantry", "Pantry days"],
-        ["shelf_fridge", "Fridge days"],
-        ["shelf_freezer", "Freezer days"],
-      ].map(([field, label]) => (
+      <div className="flex flex-wrap items-end gap-3">
         <Input
-          key={field}
-          id={`${item.id}-${field}`}
-          label={label}
+          id={`pantry-${item.id}`}
+          name="shelf_pantry"
           type="number"
           min="0"
-          max="3650"
-          value={values[field]}
-          onChange={(e) => handleChange(field, e.target.value)}
+          label="Pantry (days)"
+          className="w-28"
+          value={days.shelf_pantry}
+          onChange={handleChange}
         />
-      ))}
-      <Button disabled={saving} onClick={handleSave}>
-        {saving ? "Saving..." : "Save"}
-      </Button>
-      {error && (
-        <div className="lg:col-span-5">
-          <Alert>{error}</Alert>
-        </div>
-      )}
-    </Card>
+        <Input
+          id={`fridge-${item.id}`}
+          name="shelf_fridge"
+          type="number"
+          min="0"
+          label="Fridge (days)"
+          className="w-28"
+          value={days.shelf_fridge}
+          onChange={handleChange}
+        />
+        <Input
+          id={`freezer-${item.id}`}
+          name="shelf_freezer"
+          type="number"
+          min="0"
+          label="Freezer (days)"
+          className="w-28"
+          value={days.shelf_freezer}
+          onChange={handleChange}
+        />
+        <Button variant="outline" onClick={handleSave} disabled={saving}>
+          {saving ? "Saving..." : "Save"}
+        </Button>
+        {status && (
+          <span
+            className={`pb-3 text-sm ${status === "Saved" ? "text-green-700" : "text-red-600"}`}
+          >
+            {status}
+          </span>
+        )}
+      </div>
+    </li>
   );
 }
 
 export default function CatalogSection() {
   const [catalog, setCatalog] = useState([]);
   const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
     api
-      .get("/admin/catalog")
+      .get("/catalog")
       .then(setCatalog)
-      .catch((e) => setError(e.message))
-      .finally(() => setLoading(false));
+      .catch((e) => setError(e.message));
   }, []);
 
-  const visibleCatalog = useMemo(() => {
-    const term = search.trim().toLowerCase();
-    if (!term) return catalog;
-    return catalog.filter(
-      (item) =>
-        item.name.toLowerCase().includes(term) ||
-        item.category.toLowerCase().includes(term),
-    );
-  }, [catalog, search]);
-
-  function handleUpdated(updated) {
-    setCatalog((current) =>
-      current.map((item) => (item.id === updated.id ? updated : item)),
-    );
-  }
+  const visible = catalog.filter((item) =>
+    item.name.toLowerCase().includes(search.trim().toLowerCase()),
+  );
 
   return (
-    <section className="flex flex-col gap-4">
-      <div>
-        <h2 className="text-xl font-bold text-slate-900">
-          Ingredient shelf life
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Update the estimated days each ingredient remains fresh by storage location.
-        </p>
-      </div>
-      <Input
-        id="catalogSearch"
-        label="Search ingredients"
-        placeholder="e.g. milk"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
-      <Alert>{error}</Alert>
-      {loading ? (
-        <Card>
-          <p className="text-slate-600">Loading catalog...</p>
-        </Card>
-      ) : visibleCatalog.length > 0 ? (
-        <div className="flex flex-col gap-3">
-          {visibleCatalog.map((item) => (
-            <CatalogRow
-              key={`${item.id}-${item.shelf_pantry}-${item.shelf_fridge}-${item.shelf_freezer}`}
-              item={item}
-              onUpdated={handleUpdated}
-            />
-          ))}
+    <Card>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 className="text-xl font-bold text-slate-900">Ingredient catalog</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Shelf life sets the expiry date for new items. Changes do not affect items
+            already in someone&apos;s pantry.
+          </p>
         </div>
+        <div className="sm:w-64">
+          <Input
+            id="catalogSearch"
+            label="Search ingredients"
+            placeholder="e.g. spinach"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+      </div>
+      {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+      {visible.length === 0 ? (
+        <p className="mt-4 text-slate-600">No ingredients match.</p>
       ) : (
-        <Card>
-          <p className="text-slate-600">No ingredients match this search.</p>
-        </Card>
+        <ul className="mt-2 divide-y divide-slate-100">
+          {visible.map((item) => (
+            <CatalogRow key={item.id} item={item} />
+          ))}
+        </ul>
       )}
-    </section>
+    </Card>
   );
 }

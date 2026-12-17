@@ -26,6 +26,7 @@ const features = [
     description: "See the money saved and the CO2 avoided by cooking what you have.",
   },
 ];
+const icons = ["📷", "⏳", "🔔", "🍳", "🥗", "🌍"];
 export default function Features() {
   return (
     <section id="features" className="scroll-mt-16 py-16 sm:py-20">
@@ -41,7 +42,7 @@ export default function Features() {
           {features.map((feature, index) => (
             <FeatureCard
               key={feature.title}
-              number={index + 1}
+              icon={icons[index]}
               title={feature.title}
               description={feature.description}
             />
