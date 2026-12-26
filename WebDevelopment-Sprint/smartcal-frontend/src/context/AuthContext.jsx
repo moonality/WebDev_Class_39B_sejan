@@ -28,13 +28,18 @@ export function AuthProvider({ children }) {
     await login(email, password);
   }
 
+  async function refreshUser() {
+    const me = await api.get("/auth/me");
+    setUser(me.user);
+  }
+
   async function logout() {
     await api.post("/auth/logout");
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, setUser, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, setUser, refreshUser, loading, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

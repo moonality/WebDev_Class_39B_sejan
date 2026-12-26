@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import Card from "../ui/Card";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
+import AddIngredientForm from "./AddIngredientForm";
 import { api } from "../../api/api";
 
-function CatalogRow({ item }) {
+function CatalogRow({ item, onDelete }) {
   const [days, setDays] = useState({
     shelf_pantry: String(item.shelf_pantry),
     shelf_fridge: String(item.shelf_fridge),
@@ -77,6 +78,7 @@ function CatalogRow({ item }) {
         <Button variant="outline" onClick={handleSave} disabled={saving}>
           {saving ? "Saving..." : "Save"}
         </Button>
+        <Button variant="danger" onClick={() => onDelete(item)}>Delete</Button>
         {status && (
           <span
             className={`pb-3 text-sm ${status === "Saved" ? "text-green-700" : "text-red-600"}`}
@@ -93,6 +95,18 @@ export default function CatalogSection() {
   const [catalog, setCatalog] = useState([]);
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
+
+  const reload = () => api.get("/catalog").then(setCatalog).catch((e) => setError(e.message));
+  async function remove(item) {
+    if (!window.confirm(`Delete ${item.name}?`)) return;
+    setError("");
+    try {
+      await api.delete(`/admin/catalog/${item.id}`);
+      await reload();
+    } catch (e) {
+      setError(e.message);
+    }
+  }
 
   useEffect(() => {
     api
@@ -125,13 +139,14 @@ export default function CatalogSection() {
           />
         </div>
       </div>
+      <AddIngredientForm onAdded={reload} />
       {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
       {visible.length === 0 ? (
         <p className="mt-4 text-slate-600">No ingredients match.</p>
       ) : (
         <ul className="mt-2 divide-y divide-slate-100">
           {visible.map((item) => (
-            <CatalogRow key={item.id} item={item} />
+            <CatalogRow key={item.id} item={item} onDelete={remove} />
           ))}
         </ul>
       )}

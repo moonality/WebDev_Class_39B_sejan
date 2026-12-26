@@ -28,3 +28,20 @@ ORDER BY name`,
   );
   return result.rows;
 }
+
+export async function createIngredient(d) {
+  const result = await pool.query(
+    `INSERT INTO catalog (name, category, default_unit, grams_per_unit, avg_cost_per_unit,
+co2e_per_kg, shelf_pantry, shelf_fridge, shelf_freezer)
+VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+RETURNING id, name, category, default_unit, shelf_pantry, shelf_fridge, shelf_freezer`,
+    [d.name, d.category, d.default_unit, d.grams_per_unit, d.avg_cost_per_unit,
+     d.co2e_per_kg, d.shelf_pantry, d.shelf_fridge, d.shelf_freezer],
+  );
+  return result.rows[0];
+}
+
+export async function deleteIngredient(id) {
+  const result = await pool.query("DELETE FROM catalog WHERE id = $1", [id]);
+  return result.rowCount > 0;
+}

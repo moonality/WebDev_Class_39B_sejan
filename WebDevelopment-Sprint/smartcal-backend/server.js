@@ -6,6 +6,8 @@ import inventoryRoutes from "./src/routes/inventoryRoutes.js";
 import recipeRoutes from "./src/routes/recipeRoutes.js";
 import analyticsRoutes from "./src/routes/analyticsRoutes.js";
 import adminRoutes from "./src/routes/adminRoutes.js";
+import profileRoutes from "./src/routes/profileRoutes.js";
+import { securityHeaders } from "./src/middleware/securityHeaders.js";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
@@ -15,6 +17,7 @@ import { cors } from "./src/middleware/cors.js";
 const app = express();
 const PORT = process.env.PORT || 8000;
 
+app.use(securityHeaders);
 app.use(cors);
 app.use(express.json());
 app.use(cookieParser());
@@ -38,6 +41,8 @@ app.use("/api/inventory", inventoryRoutes);
 app.use("/api/recipes", recipeRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/profile", profileRoutes);
+app.use("/uploads", express.static("uploads"));
 
 app.use(notFound);
 app.use(errorHandler);

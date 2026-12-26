@@ -29,3 +29,12 @@ export const api = {
   patch: (path, body) => request(path, { method: "PATCH", body }),
   delete: (path) => request(path, { method: "DELETE" }),
 };
+
+// Sends a file (FormData). The browser sets the multipart headers itself.
+api.upload = async (path, formData) => {
+  const response = await fetch(`/api${path}`, { method: "POST", credentials: "include", body: formData });
+  let data = null;
+  try { data = await response.json(); } catch { /* no body */ }
+  if (!response.ok) throw new Error(data?.message || "Upload failed. Please try again.");
+  return data;
+};

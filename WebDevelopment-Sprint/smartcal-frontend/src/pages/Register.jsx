@@ -7,6 +7,7 @@ import Button from "../components/ui/Button";
 import Alert from "../components/ui/Alert";
 import { validateRegister } from "../utils/Validators";
 import { useAuth } from "../context/AuthContext";
+import { api } from "../api/api";
 export default function Register() {
   const [form, setForm] = useState({
     name: "",
@@ -16,9 +17,10 @@ export default function Register() {
     acceptTerms: false,
   });
   const [errors, setErrors] = useState({});
+  const [avatar, setAvatar] = useState(null);
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const { register } = useAuth();
+  const { register, refreshUser } = useAuth();
   const navigate = useNavigate();
 
   function handleChange(e) {
@@ -28,6 +30,7 @@ export default function Register() {
   async function handleSubmit(e) {
     e.preventDefault();
     const nextErrors = validateRegister(form);
+    if (!avatar) nextErrors.avatar = "A profile picture is required";
     setErrors(nextErrors);
     setServerError("");
     if (Object.keys(nextErrors).length > 0) return;
@@ -35,6 +38,10 @@ export default function Register() {
     setSubmitting(true);
     try {
       await register(form.name.trim(), form.email.trim(), form.password);
+      const upload = new FormData();
+      upload.append("avatar", avatar);
+      await api.upload("/profile/avatar", upload);
+      await refreshUser();
       navigate("/dashboard");
     } catch (error) {
       setServerError(error.message);
@@ -121,6 +128,17 @@ export default function Register() {
           {errors.acceptTerms && (
             <p className="text-sm text-red-600">{errors.acceptTerms}</p>
           )}
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="avatar" className="text-sm font-medium text-slate-700">Profile picture</label>
+          <input
+            id="avatar"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={(e) => setAvatar(e.target.files[0] ?? null)}
+            className="block w-full text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-brand-100 file:px-4 file:py-2.5 file:font-semibold file:text-brand-700"
+          />
+          {errors.avatar && <p className="text-sm text-red-600">{errors.avatar}</p>}
         </div>
         <Button type="submit" className="w-full" disabled={submitting}>
           {submitting ? "Creating account..." : "Create account"}

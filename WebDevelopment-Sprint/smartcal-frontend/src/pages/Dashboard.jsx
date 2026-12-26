@@ -89,6 +89,8 @@ export default function Dashboard() {
         />
         <PantrySection
           items={items}
+          onEdit={(id, data) => act(() => api.patch(`/inventory/${id}`, data), "Item updated.")}
+          onDelete={(id) => act(() => api.delete(`/inventory/${id}`), "Item deleted.")}
           onUse={(id) => act(() => api.post(`/inventory/${id}/consume`), "Item marked as used.")}
           onDiscard={(id) => act(() => api.post(`/inventory/${id}/discard`), "Item marked as thrown away.")}
         />
