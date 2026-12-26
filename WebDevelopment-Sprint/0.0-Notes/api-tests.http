@@ -1,0 +1,127 @@
+@base = http://localhost:8000
+
+### Health
+GET {{base}}/api/health
+
+### About
+GET {{base}}/api/about
+
+### Register
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{ "name": "Test User", "email": "test@example.com", "password": "password123" }
+
+### Login (cookie is kept by the client)
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "test@example.com", "password": "password123" }
+
+### Me
+GET {{base}}/api/auth/me
+
+### Set dietary preferences (vegan, vegetarian, gluten-free, dairy-free, nut-free, halal, kosher, low-carb)
+PUT {{base}}/api/auth/preferences
+Content-Type: application/json
+
+{ "dietary_flags": ["vegetarian"] }
+
+### Ingredient catalog (search optional)
+GET {{base}}/api/catalog?search=spin
+
+### Add one item by name (expiry date is set from the storage zone)
+POST {{base}}/api/inventory
+Content-Type: application/json
+
+{ "name": "Spinach", "quantity": 200, "storageLocation": "fridge" }
+
+### Add one item by catalog id, with a custom label and dates
+POST {{base}}/api/inventory
+Content-Type: application/json
+
+{ "catalogId": 2, "quantity": 6, "storageLocation": "fridge", "customLabel": "Farm eggs", "purchaseDate": "2026-12-10", "expirationDate": "2026-12-20" }
+
+### Add many items at once (what the scanner sends)
+POST {{base}}/api/inventory/bulk
+Content-Type: application/json
+
+{ "items": [
+  { "name": "Tomatoes", "quantity": 4, "storageLocation": "fridge" },
+  { "name": "Onion", "quantity": 1, "storageLocation": "pantry" },
+  { "name": "Bell pepper", "quantity": 1, "storageLocation": "fridge" },
+  { "name": "Olive oil", "quantity": 500, "storageLocation": "pantry" },
+  { "name": "Greek yogurt", "quantity": 500, "storageLocation": "fridge" }
+] }
+
+### List pantry (filters optional: storage = pantry|fridge|freezer|countertop, status = active|consumed|discarded)
+GET {{base}}/api/inventory?storage=fridge&status=active
+
+### Items expiring soon (used for expiry alerts)
+GET {{base}}/api/inventory/expiring?days=3
+
+### One item
+GET {{base}}/api/inventory/1
+
+### Update item (quantity, storage, label or expiry date)
+PATCH {{base}}/api/inventory/1
+Content-Type: application/json
+
+{ "quantity": 150, "expirationDate": "2026-12-14" }
+
+### Use some of an item (leave out amount to use all of it)
+POST {{base}}/api/inventory/1/consume
+Content-Type: application/json
+
+{ "amount": 50 }
+
+### Throw away an item (leave out amount to throw away all of it)
+POST {{base}}/api/inventory/5/discard
+Content-Type: application/json
+
+{}
+
+### Recipe suggestions (filters optional)
+GET {{base}}/api/recipes/suggestions?maxMissing=2&maxTime=30
+
+### One recipe
+GET {{base}}/api/recipes/1
+
+### Cook a recipe (takes the ingredients out of the pantry)
+POST {{base}}/api/recipes/1/cook
+
+### Save a recipe (rating optional, 1 to 5)
+POST {{base}}/api/recipes/1/save
+Content-Type: application/json
+
+{ "rating": 5 }
+
+### Saved recipes
+GET {{base}}/api/recipes/saved
+
+### Remove a saved recipe
+DELETE {{base}}/api/recipes/1/save
+
+### Analytics: food rescued, money saved, CO2 avoided
+GET {{base}}/api/analytics
+
+### Delete an item added by mistake
+DELETE {{base}}/api/inventory/2
+
+### Logout
+POST {{base}}/api/auth/logout
+
+### Error check: not logged in (run after logout, expect 401)
+GET {{base}}/api/inventory
+
+### Error check: bad storage location (log in first, expect 400)
+POST {{base}}/api/inventory
+Content-Type: application/json
+
+{ "name": "Spinach", "quantity": 200, "storageLocation": "garage" }
+
+### Error check: ingredient not in the catalog (log in first, expect 404)
+POST {{base}}/api/inventory
+Content-Type: application/json
+
+{ "name": "Unicorn", "quantity": 1, "storageLocation": "fridge" }
