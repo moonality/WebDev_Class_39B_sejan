@@ -2,6 +2,7 @@ import { useState } from "react";
 import Container from "./container";
 import Button from "../ui/Button";
 import { Link, useNavigate } from "react-router-dom";
+import Avatar from "../ui/Avatar";
 import { useAuth } from "../../context/AuthContext";
 
 const links = [
@@ -67,6 +68,7 @@ export default function Navbar() {
               <Button as={Link} to="/dashboard" variant="ghost">
                 My pantry
               </Button>
+              <Link to="/profile" aria-label="Your profile"><Avatar user={user} className="h-10 w-10" /></Link>
               <Button variant="outline" onClick={handleLogout}>
                 Log out
               </Button>

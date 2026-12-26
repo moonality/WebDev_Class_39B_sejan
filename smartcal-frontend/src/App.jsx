@@ -10,6 +10,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import HowItWorks from "./pages/HowItWorks";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import AdminRoute from "./components/auth/AdminRoute";
+import Profile from "./pages/Profile";
 import GuestRoute from "./components/auth/GuestRoute";
 import AdminDashboard from "./pages/AdminDashboard";
 
@@ -31,6 +32,7 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route
           path="/admin"
           element={

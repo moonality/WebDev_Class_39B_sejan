@@ -26,7 +26,7 @@ ADD CONSTRAINT users_role_check CHECK (role IN ('user', 'admin'))
 `);
 }
 
-const PUBLIC_COLUMNS = "id, name, email, role, dietary_flags, created_at";
+const PUBLIC_COLUMNS = "id, name, email, role, avatar_url, dietary_flags, created_at";
 
 export async function findByEmail(email) {
   const result = await pool.query("SELECT * FROM users WHERE email = $1", [email]);
@@ -55,6 +55,26 @@ export async function updateDietaryFlags(id, flags) {
   const result = await pool.query(
     `UPDATE users SET dietary_flags = $2 WHERE id = $1 RETURNING ${PUBLIC_COLUMNS}`,
     [id, flags],
+  );
+  return result.rows[0];
+}
+
+export async function addAvatarColumn() {
+  await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT");
+}
+
+export async function updateName(id, name) {
+  const result = await pool.query(
+    `UPDATE users SET name = $2 WHERE id = $1 RETURNING ${PUBLIC_COLUMNS}`,
+    [id, name],
+  );
+  return result.rows[0];
+}
+
+export async function updateAvatar(id, url) {
+  const result = await pool.query(
+    `UPDATE users SET avatar_url = $2 WHERE id = $1 RETURNING ${PUBLIC_COLUMNS}`,
+    [id, url],
   );
   return result.rows[0];
 }

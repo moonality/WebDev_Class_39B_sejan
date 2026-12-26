@@ -1,5 +1,5 @@
 import { ensureDatabase, testConnection } from "./db.js";
-import { createUsersTable } from "../models/userModel.js";
+import { createUsersTable, addAvatarColumn } from "../models/userModel.js";
 import { createCatalogTable } from "../models/catalogModel.js";
 import { createInventoryTables } from "../models/inventoryModel.js";
 import { createRecipeTables } from "../models/recipeModel.js";
@@ -9,6 +9,7 @@ export async function initDb() {
   await ensureDatabase();
   await testConnection();
   await createUsersTable();
+  await addAvatarColumn();
   await createCatalogTable();
   await createInventoryTables();
   await createRecipeTables();
